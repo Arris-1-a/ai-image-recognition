@@ -52,11 +52,11 @@ class TestYOLODetector:
         boxes = [(0.9, 1, 10, 10, 100, 100),
                  (0.85, 1, 12, 12, 98, 98),
                  (0.7, 2, 200, 200, 300, 300)]
-        keep = detector._nms(boxes)
+        keep = detector._non_max_suppression(boxes)
         assert len(keep) <= len(boxes)
 
     def test_iou_calculation(self, detector):
-        iou = detector._iou((0, 0, 100, 100), (50, 50, 150, 150))
+        iou = detector._calculate_iou((0, 0, 100, 100), (50, 50, 150, 150))
         assert 0.0 <= iou <= 1.0
 
     def test_empty_detection_on_blank_image(self, detector):
