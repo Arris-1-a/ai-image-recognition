@@ -215,6 +215,9 @@ class YOLODetector(BaseModel):
 
     def _build_model(self) -> torch.nn.Module:
         """Build detection head network."""
+        num_anchors = self.num_anchors
+        num_classes = self.num_classes
+
         class DetectionHead(torch.nn.Module):
             def __init__(self):
                 super().__init__()
@@ -245,7 +248,7 @@ class YOLODetector(BaseModel):
                     torch.nn.Linear(128, 64),
                     torch.nn.ReLU(inplace=True),
                     torch.nn.Dropout(0.3),
-                    torch.nn.Linear(64, self.num_anchors * (5 + self.num_classes)),
+                    torch.nn.Linear(64, num_anchors * (5 + num_classes)),
                 )
 
             def forward(self, x):
@@ -472,6 +475,7 @@ class ImageClassifier(BaseModel):
         tensor = torch.from_numpy(img_normalized).permute(2, 0, 1).unsqueeze(0).to(self.device)
 
         # Inference
+        self.model.eval()
         with torch.no_grad():
             logits = self.model(tensor)
             probs = torch.softmax(logits, dim=1)[0]
