@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pth
+*.onnx
+.env
+*.log
+output*.jpg
+output*_annotated.jpg
+.DS_Store
+.venv/
+venv/
+dist/
+build/
