@@ -257,6 +257,10 @@ class YOLODetector(BaseModel):
 
         return DetectionHead()
 
+    def forward(self, x):
+        """Forward pass through the detection head."""
+        return self.model(x)
+
     def load_weights(self, weights_path: Optional[str]):
         """Load pre-trained weights."""
         if weights_path and Path(weights_path).exists():
